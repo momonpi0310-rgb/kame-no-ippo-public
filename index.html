@@ -378,6 +378,20 @@
         background: var(--pink); color: #fff; font-weight: 800; font-size: 1rem; box-shadow: var(--shadow-sm);
       }
       .tut-next:active { transform: scale(0.98); }
+      /* quiet, always-present way from any tutorial screen into the
+         social worker modal: a small soft pill under the main row,
+         in the tutorial's own pastel palette — no warning colours,
+         no strong effects, and it never competes with つぎへ. */
+      .tut-sw { margin-top: 12px; }
+      .tut-sw-link {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+        border: 1.5px solid var(--line); background: var(--card-soft);
+        color: var(--pink-deep); border-radius: 999px;
+        padding: 8px 16px; min-height: 44px; max-width: 100%;
+        font-size: 0.88rem; font-weight: 700; line-height: 1.4;
+      }
+      .tut-sw-link .tut-sw-sub { color: var(--ink-soft); font-weight: 500; font-size: 0.82rem; }
+      .tut-sw-link:active { transform: scale(0.97); }
       /* ---------- view switching: one screen at a time, like separate pages ---------- */
       body[data-view="home"] [data-screen]:not([data-screen~="home"]),
       body[data-view="talk"] [data-screen]:not([data-screen~="talk"]),
@@ -1004,6 +1018,9 @@
         <div class="tut-row">
           <button type="button" class="tut-skip" id="tutSkip">スキップ</button>
           <button type="button" class="tut-next" id="tutNext">つぎへ</button>
+        </div>
+        <div class="tut-sw">
+          <button type="button" class="tut-sw-link" id="tutSwBtn" aria-haspopup="dialog" aria-controls="swModal"><span aria-hidden="true">♡</span>生活に困ったとき<span class="tut-sw-sub">（福祉の相談）</span></button>
         </div>
       </div>
     </div>
@@ -2766,6 +2783,17 @@
           else { tutIdx++; renderTut(); }
         });
         document.getElementById("tutSkip").addEventListener("click", closeTutorial);
+        /* tutorial → welfare: close the tutorial first (same seen/home
+           handling as skip), then open the existing social worker modal
+           on top of the home screen, so the two overlays never stack
+           (tutorial z-index 90 sits above the modal's 60). Closing the
+           modal afterwards simply leaves the home screen, as usual. */
+        var tutSwBtn = document.getElementById("tutSwBtn");
+        if (tutSwBtn) tutSwBtn.addEventListener("click", function () {
+          closeTutorial();
+          var swM = document.getElementById("swModal");
+          if (swM) swM.classList.add("open");
+        });
         document.getElementById("howtoBtn").addEventListener("click", openTutorial);
 
         /* ---------- view switching: screens that feel like separate pages ---------- */
