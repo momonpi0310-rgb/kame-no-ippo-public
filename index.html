@@ -135,6 +135,29 @@
       .check-cta small { display: block; font-weight: 700; font-size: 0.83rem; opacity: 0.92; margin-top: 2px; }
       .check-cta:active { transform: scale(0.98); }
 
+      /* always-visible, quiet way into the social worker modal from home:
+         a soft card button in the site's dreamy pink palette, sitting
+         between today's check and the history so it is seen every day
+         without shouting. Opens the existing #swModal, nothing new. */
+      .sw-entry-block { margin-top: 26px; }
+      .sw-entry {
+        display: flex; align-items: center; gap: 14px; width: 100%;
+        text-align: left; background: var(--card); border: 2px solid var(--line);
+        border-radius: 24px; padding: 16px 18px; box-shadow: var(--shadow-sm);
+        color: var(--ink); min-height: 72px;
+      }
+      .sw-entry:active { transform: scale(0.98); }
+      .sw-entry-icon {
+        flex: none; width: 48px; height: 48px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink-soft), var(--lav-soft));
+        display: flex; align-items: center; justify-content: center;
+        color: var(--pink-deep);
+      }
+      .sw-entry-main { flex: 1 1 auto; min-width: 0; display: block; }
+      .sw-entry-title { display: block; font-weight: 800; font-size: 1.08rem; line-height: 1.4; }
+      .sw-entry-sub { display: block; margin-top: 2px; color: var(--ink-soft); font-weight: 500; font-size: 0.86rem; line-height: 1.5; }
+      .sw-entry-arrow { flex: none; color: var(--pink-deep); font-size: 1.5rem; font-weight: 800; line-height: 1; }
+
       /* ---------- sections ---------- */
       section.block { margin-top: 26px; }
       section.block > h2 {
@@ -1865,6 +1888,20 @@
         </div>
       </section>
 
+      <!-- ======= 生活に困ったとき：常設の入り口（既存の #swModal を開く） ======= -->
+      <section class="block sw-entry-block" data-screen="home" aria-label="生活に困ったとき">
+        <button type="button" class="sw-entry" id="swEntryBtn" aria-haspopup="dialog" aria-controls="swModal">
+          <span class="sw-entry-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.8 3.5 13.6 3.5 9.9 3.5 7.2 5.5 5 8 5c1.6 0 3.1.9 4 2.3C12.9 5.9 14.4 5 16 5c2.5 0 4.5 2.2 4.5 4.9 0 3.7-3.5 6.9-8.5 10.6z" /></svg>
+          </span>
+          <span class="sw-entry-main">
+            <span class="sw-entry-title">生活に困ったとき</span>
+            <span class="sw-entry-sub">福祉のことや、相談できるところのお話だよ</span>
+          </span>
+          <span class="sw-entry-arrow" aria-hidden="true">›</span>
+        </button>
+      </section>
+
       <!-- ======= history ======= -->
       <section class="block" aria-labelledby="h-history" data-screen="home">
         <h2 id="h-history">これまでの歩み</h2>
@@ -2822,6 +2859,8 @@
         if (swModalEl) {
           document.getElementById("swClose").addEventListener("click", function () { swModalEl.classList.remove("open"); });
           swModalEl.addEventListener("click", function (ev) { if (ev.target === swModalEl) swModalEl.classList.remove("open"); });
+          var swEntryBtn = document.getElementById("swEntryBtn");
+          if (swEntryBtn) swEntryBtn.addEventListener("click", openSwModal);
         }
         function setSwText(el, text) {
           el.textContent = "";
