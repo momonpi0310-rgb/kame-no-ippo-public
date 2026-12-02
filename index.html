@@ -142,21 +142,24 @@
       .sw-entry-block { margin-top: 26px; }
       .sw-entry {
         display: flex; align-items: center; gap: 14px; width: 100%;
-        text-align: left; background: var(--card); border: 2px solid var(--line);
-        border-radius: 24px; padding: 16px 18px; box-shadow: var(--shadow-sm);
-        color: var(--ink); min-height: 72px;
+        text-align: left; background: linear-gradient(135deg, #fff0f6, var(--card-soft) 55%, var(--lav-soft));
+        border: 2.5px solid var(--pink);
+        border-radius: 24px; padding: 18px 20px; box-shadow: var(--shadow);
+        color: var(--ink); min-height: 76px;
       }
       .sw-entry:active { transform: scale(0.98); }
       .sw-entry-icon {
-        flex: none; width: 48px; height: 48px; border-radius: 50%;
-        background: linear-gradient(135deg, var(--pink-soft), var(--lav-soft));
+        flex: none; width: 52px; height: 52px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), var(--pink-deep));
         display: flex; align-items: center; justify-content: center;
-        color: var(--pink-deep);
+        color: #fff; box-shadow: var(--shadow-sm);
       }
       .sw-entry-main { flex: 1 1 auto; min-width: 0; display: block; }
-      .sw-entry-title { display: block; font-weight: 800; font-size: 1.08rem; line-height: 1.4; }
-      .sw-entry-sub { display: block; margin-top: 2px; color: var(--ink-soft); font-weight: 500; font-size: 0.86rem; line-height: 1.5; }
-      .sw-entry-arrow { flex: none; color: var(--pink-deep); font-size: 1.5rem; font-weight: 800; line-height: 1; }
+      .sw-entry-title { display: block; font-weight: 800; font-size: 1.2rem; line-height: 1.4; color: var(--pink-deep); }
+      .sw-entry-title::before { content: "♡ "; color: var(--pink-deep); }
+      .sw-entry-title::after { content: " ✦"; color: var(--lav-deep); font-size: 0.85em; }
+      .sw-entry-sub { display: block; margin-top: 3px; color: var(--ink-soft); font-weight: 700; font-size: 0.88rem; line-height: 1.5; }
+      .sw-entry-arrow { flex: none; color: var(--pink-deep); font-size: 1.6rem; font-weight: 800; line-height: 1; }
 
       /* ---------- sections ---------- */
       section.block { margin-top: 26px; }
@@ -864,7 +867,23 @@
       }
       .sw-link:active { opacity: 0.65; }
       #swModal { z-index: 60; }
-      .modal p.sw-body { text-align: left; line-height: 1.9; color: var(--ink); font-size: 0.95rem; margin: 4px 0 18px; }
+      .modal .sw-body { text-align: left; line-height: 2; color: var(--ink); font-size: 1.06rem; margin: 4px 0 18px; }
+      .modal .sw-body p { margin: 0 0 14px; }
+      .modal .sw-body p:last-child { margin-bottom: 0; }
+      .sw-hl {
+        font-weight: 800; padding: 0 3px; border-radius: 3px;
+        background: linear-gradient(transparent 58%, #ffedb3 58%, #ffedb3 94%, transparent 94%);
+      }
+      .sw-hl-pink {
+        font-weight: 700; padding: 0 3px; border-radius: 3px;
+        background: linear-gradient(transparent 58%, var(--pink-soft) 58%, var(--pink-soft) 94%, transparent 94%);
+      }
+      .sw-key { font-weight: 800; }
+      .sw-last-line {
+        font-weight: 800;
+        text-decoration: underline; text-decoration-color: #e58a94; text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+      }
       /* 「つながるには」ブロック：モーダル下部。読むのが苦手な人でも
          動けるよう、文は最小限で、文字とボタンは大きめに。 */
       #swModal .modal { max-height: calc(100vh - 32px); overflow-y: auto; }
@@ -872,7 +891,7 @@
         border-top: 2px dashed var(--line); margin: 2px 0 18px; padding-top: 16px;
         text-align: left;
       }
-      .sw-connect h4 { margin: 0 0 12px; font-size: 1.1rem; font-weight: 800; text-align: center; }
+      .sw-connect h4 { margin: 0 0 12px; font-size: 1.18rem; font-weight: 800; text-align: center; }
       .sw-find {
         display: block; text-align: center; text-decoration: none;
         background: var(--pink-deep); color: #fff; font-weight: 800; font-size: 1.02rem;
@@ -2003,7 +2022,13 @@
     <div class="modal-back" id="swModal" role="dialog" aria-modal="true" aria-labelledby="swModalTitle">
       <div class="modal">
         <h3 id="swModalTitle">ソーシャルワーカーさん（精神保健福祉士）って？</h3>
-        <p class="sw-body">心の病気や障害のある人が、安心して暮らせるように手伝ってくれる、福祉の専門の人だよ。使える福祉サービスを教えてくれたり、手続きを手伝ってくれたりするよ。お金や住むところ、働くことなど、生活の困りごとも相談できるよ。精神保健福祉センターや、福祉センター、役所の福祉の窓口、病院などにいることが多いよ。相談だけでも、だいじょうぶだよ。</p>
+        <div class="sw-body">
+          <p>心の病気や障害のある人が、安心して暮らせるように手伝ってくれる、<span class="sw-hl">福祉の専門の人だよ</span>。</p>
+          <p>使える福祉サービスを教えてくれたり、手続きを手伝ってくれたりするよ。</p>
+          <p><span class="sw-key">お金</span>や<span class="sw-key">住むところ</span>、<span class="sw-key">働くこと</span>など、<span class="sw-key">生活の困りごとも相談できるよ</span>。</p>
+          <p><span class="sw-hl-pink">精神保健福祉センター</span>や、<span class="sw-hl-pink">福祉センター</span>、<span class="sw-hl-pink">役所の福祉の窓口</span>、病院などにいることが多いよ。</p>
+          <p><span class="sw-last-line">相談だけでも、だいじょうぶだよ。</span></p>
+        </div>
         <div class="sw-connect">
           <h4>つながるには</h4>
           <a class="sw-find" href="https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/yakubutsuranyou_taisaku/hoken_fukushi/" target="_blank" rel="noopener noreferrer">近くの精神保健福祉センターをさがす</a>
