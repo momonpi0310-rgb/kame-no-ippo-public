@@ -445,6 +445,32 @@
       }
       .profile-tools .howto + .howto { margin-left: 6px; }
 
+      /* quiet pointer to the "add to home screen" steps: a small, soft
+         card right under the profile so first-time visitors notice it
+         without it competing with the scene or the check below. The button
+         reuses the existing [data-goto] wiring to open the help screen,
+         where the steps are already the first item. */
+      .addhome-card {
+        margin-top: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        background: var(--card); border: 2px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow-sm); padding: 12px 16px;
+      }
+      .addhome-icon {
+        flex: none; width: 40px; height: 40px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--sky-soft), var(--lav-soft));
+        display: flex; align-items: center; justify-content: center; color: var(--lav-deep);
+      }
+      .addhome-text {
+        flex: 1 1 180px; min-width: 0; margin: 0;
+        font-size: 0.92rem; font-weight: 700; line-height: 1.6; color: var(--ink);
+      }
+      .addhome-btn {
+        flex: none; border: 2px solid var(--pink); background: var(--pink-soft);
+        color: var(--pink-deep); border-radius: 999px; padding: 8px 16px;
+        font-weight: 800; font-size: 0.88rem; min-height: 44px;
+      }
+      .addhome-btn:active { transform: scale(0.97); }
+
       /* ---------- character introductions ---------- */
       .char-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
       .char-face {
@@ -1065,6 +1091,15 @@
         <button type="button" class="bgm-track" data-bgm-track aria-label="曲をかえる">曲：ゆったり</button>
         <button type="button" class="howto" data-goto="chars">この子たちのこと</button>
         <button type="button" class="howto" id="howtoBtn">説明をもう一度見る</button>
+      </div>
+
+      <!-- ======= ホーム画面に追加：上の方の小さな案内（ヘルプ画面の先頭項目へ） ======= -->
+      <div class="addhome-card" data-screen="home">
+        <span class="addhome-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5" /><path d="M6.5 10v9.5h11V10" /><path d="M12 12v6" /><path d="M9.5 15.5 12 13l2.5 2.5" /></svg>
+        </span>
+        <p class="addhome-text">ホーム画面に追加すると、アプリみたいに開けるよ</p>
+        <button type="button" class="addhome-btn" data-goto="help">追加の手順を見る</button>
       </div>
 
       <!-- ======= scene ======= -->
